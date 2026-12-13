@@ -1,3 +1,4 @@
+from collections import defaultdict
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
         # ans = []
@@ -16,14 +17,17 @@ class Solution:
         #     ans.append(grp)
         # return ans
         
-        ans = []
-        seen = {}
-        for char in strs:
-            key = tuple(sorted(char))        
-            if key in seen:
-                seen[key].append(char)
-            else:
-                seen[key] = [char]
-        for value in seen.values():
-            ans.append(list(value))
-        return ans
+        
+        # seen = {}
+        # for char in strs:
+        #     key = tuple(sorted(char))        
+        #     if key in seen:
+        #         seen[key].append(char)
+        #     else:
+        #         seen[key] = [char]
+        # return list(seen.values())
+
+        groups = defaultdict(list)
+        for s in strs:
+            groups[''.join(sorted(s))].append(s)
+        return list(groups.values())
