@@ -9,10 +9,12 @@ class Solution:
         #             maxi = max(profit, maxi)
         # return maxi
         # approach 2
-        mini = float('inf')
+        mini = prices[0]
         maxi = 0
         for price in prices:
-            mini =  min(price, mini)
+            if price < mini:
+                mini = price
             profit = price - mini
-            maxi = max(profit, maxi)
+            if profit > maxi:
+                maxi = profit
         return maxi
