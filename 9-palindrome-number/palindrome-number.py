@@ -2,6 +2,8 @@ class Solution:
     def isPalindrome(self, x: int) -> bool:
         if x < 0:
             return False
+        if x == 0:
+            return True
         # t = x
         # ans = 0
         # i = 1
